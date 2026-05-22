@@ -6,6 +6,8 @@ import java.util.Iterator;
 /**
  * 
  * En sorterbar länkad lista
+ * 
+ * @param <T> typen av element som lagras i listan
  *
  * @author Liam Bendiksen
  * @version 2026-04-27
@@ -15,6 +17,9 @@ public class SortableLinkedList<T extends Comparable<? super T>> implements Sort
 
 	private List<T> storage;
 
+	/**
+	 * Skapar en tom sorterbar länkad lista
+	 */
 	public SortableLinkedList() {
 		storage = new LinkedList<>();
 	}
@@ -64,6 +69,11 @@ public class SortableLinkedList<T extends Comparable<? super T>> implements Sort
 		return storage.iterator();
 	}
 
+	/**
+	 * Sorterar själva listan med bubble sort
+	 * 
+	 * @return en ny sorterbar lista med elementen i sorterad ordning
+	 */
 	@Override
 	public SortableList<T> bubbelSort() {
 		ArrayList<T> copy = toArrayList();
@@ -79,6 +89,11 @@ public class SortableLinkedList<T extends Comparable<? super T>> implements Sort
 		return toSortableList(copy);
 	}
 
+	/**
+	 * Sorterar listan med insertion sort
+	 * 
+	 * @return en ny sorterbar lista med elementen i sorterad ordning
+	 */
 	@Override
 	public SortableList<T> insertionSort() {
 		ArrayList<T> copy = toArrayList();
@@ -98,6 +113,11 @@ public class SortableLinkedList<T extends Comparable<? super T>> implements Sort
 		return toSortableList(copy);
 	}
 
+	/**
+	 * Sorterar listan med merge sort
+	 * 
+	 * @return en ny sorterbar lista med elementen i sorterad ordning
+	 */
 	@Override
 	public SortableList<T> mergeSort() {
 		ArrayList<T> copy = toArrayList();
@@ -105,6 +125,12 @@ public class SortableLinkedList<T extends Comparable<? super T>> implements Sort
 		return toSortableList(copy);
 	}
 
+	/**
+	 * Delar upp och sorterar listan på ett rekursivt sätt med merge sort
+	 * 
+	 * @param list listan som skall sorteras
+	 * @return den sorterade listan
+	 */
 	private ArrayList<T> mergeSort(ArrayList<T> list) {
 		if (list.size() <= 1) {
 			return list;
@@ -129,6 +155,14 @@ public class SortableLinkedList<T extends Comparable<? super T>> implements Sort
 		return merge(left, right);
 	}
 
+	
+	/**
+	 * Slår ihop två sorterade listor till en gemensam sorterad lista
+	 * 
+	 * @param left listan som skall sorteras
+	 * @param right listan som är sorterad
+	 * @return den sammanslagna sorterade listan
+	 */
 	private ArrayList<T> merge(ArrayList<T> left, ArrayList<T> right) {
 		ArrayList<T> result = new ArrayList<>();
 
@@ -158,6 +192,11 @@ public class SortableLinkedList<T extends Comparable<? super T>> implements Sort
 		return result;
 	}
 
+	/**
+	 * Sorterar listan med quick sort
+	 * 
+	 * @return en ny sorterbar lista med elementen i sorterad ordning
+	 */
 	@Override
 	public SortableList<T> quickSort() {
 		ArrayList<T> copy = toArrayList();
@@ -165,6 +204,13 @@ public class SortableLinkedList<T extends Comparable<? super T>> implements Sort
 		return toSortableList(copy);
 	}
 
+	/**
+	 * Sorterar en lista på ett rekursivt sätt med quick sort
+	 * 
+	 * @param list listan som skall sorteras
+	 * @param low lägsta indexet
+	 * @param high högsta indexet
+	 */
 	private void quickSort(ArrayList<T> list, int low, int high) {
 		if (low < high) {
 			int pivotIndex = partition(list, low, high);
@@ -174,6 +220,14 @@ public class SortableLinkedList<T extends Comparable<? super T>> implements Sort
 		}
 	}
 
+	/**
+	 * Delar upp listan runt ett specifikt pivot element
+	 * 
+	 * @param list listan som skall delas upp
+	 * @param low lägsta indexet
+	 * @param high högsta indexet
+	 * @return pivot elementets nya index
+	 */
 	private int partition(ArrayList<T> list, int low, int high) {
 		T pivot = list.get(high);
 		int i = low - 1;
@@ -189,12 +243,24 @@ public class SortableLinkedList<T extends Comparable<? super T>> implements Sort
 		return i + 1;
 	}
 
+	/**
+	 * Byter plats på två element i listan
+	 * 
+	 * @param list listan där det specifika bytet skall ske
+	 * @param firstIndex första indexet
+	 * @param secondIndex andra indexet
+	 */
 	private void swap(ArrayList<T> list, int firstIndex, int secondIndex) {
 		T temp = list.get(firstIndex);
 		list.set(firstIndex, list.get(secondIndex));
 		list.set(secondIndex, temp);
 	}
 
+	/**
+	 * Konverterar den interna lagringen till en ArrayList
+	 * 
+	 * @return en arraylist med alla element
+	 */
 	private ArrayList<T> toArrayList() {
 		ArrayList<T> list = new ArrayList<>();
 
@@ -204,7 +270,13 @@ public class SortableLinkedList<T extends Comparable<? super T>> implements Sort
 
 		return list;
 	}
-
+	
+	/**
+	 * Konverterar en ArrayList till en sorterbar lista
+	 * 
+	 * @param list listan som skall konverteras
+	 * @return en ny sorterbar lista
+	 */
 	private SortableList<T> toSortableList(ArrayList<T> list) {
 		SortableLinkedList<T> sortedList = new SortableLinkedList<>();
 
